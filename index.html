@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>List of All Students - 19121105005 (2026-27)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --neutral-bg: #f1f5f9;
+      --neutral-text: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-light:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 160px;
+    }
+
+    .control-group.search-group {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .control-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    input[type="text"], select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.875rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .btn-reset {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+
+    .btn-reset:hover {
+      background: #e2e8f0;
+    }
+
+    .table-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-height: 72vh;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 2px solid #0f172a;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th:hover {
+      background: #334155;
+    }
+
+    thead th:first-child,
+    tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    thead th:first-child {
+      z-index: 3;
+    }
+
+    tbody td:first-child {
+      background: inherit;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    tbody tr {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:hover {
+      background: #eff6ff;
+    }
+
+    tbody td {
+      padding: 9px 14px;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .badge-neutral {
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+      .controls-panel, .header-actions {
+        display: none !important;
+      }
+      .table-wrapper {
+        max-height: none;
+        overflow: visible;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      table {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>List of All Students - 19121105005 (2026-27)</h1>
+        <p>UDISE Code: 19121105005 &bull; Academic Session: 2026-27 &bull; Sheet: Students List</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" onclick="exportVisibleCSV()">Download Filtered CSV</button>
+        <button class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-value" id="statTotal">46</div>
+        <div class="stat-sub">Enrolled in 2026-27</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Boys / Girls</div>
+        <div class="stat-value" id="statGender">28 / 18</div>
+        <div class="stat-sub">Male vs Female split</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AADHAAR Verified</div>
+        <div class="stat-value" id="statAadhaar">38</div>
+        <div class="stat-sub">Out of 46 students</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Entry In-Progress</div>
+        <div class="stat-value" id="statEntry">2</div>
+        <div class="stat-sub">44 Not Started</div>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <div class="control-group search-group">
+        <label for="searchInput">Search Students</label>
+        <input type="text" id="searchInput" placeholder="Search by Name, PEN, State Code, Father/Mother Name, AADHAAR..." oninput="applyFilters()" />
+      </div>
+      <div class="control-group">
+        <label for="classFilter">Class</label>
+        <select id="classFilter" onchange="applyFilters()">
+          <option value="">All Classes</option>
+          <option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="UKG/KG2/PP1">UKG/KG2/PP1</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="genderFilter">Gender</label>
+        <select id="genderFilter" onchange="applyFilters()">
+          <option value="">All Genders</option>
+          <option value="Female">Female</option><option value="Male">Male</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="aadhaarFilter">AADHAAR Status</label>
+        <select id="aadhaarFilter" onchange="applyFilters()">
+          <option value="">All Statuses</option>
+          <option value="AADHAAR not available">AADHAAR not available</option><option value="Validation failed">Validation failed</option><option value="Verified">Verified</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="entryFilter">Entry Status</label>
+        <select id="entryFilter" onchange="applyFilters()">
+          <option value="">All Entry Statuses</option>
+          <option value="In-Progress">In-Progress</option><option value="Not Started">Not Started</option>
+        </select>
+      </div>
+      <button class="btn-reset" onclick="resetFilters()">Reset</button>
+    </section>
+
+    <div class="table-meta">
+      <span id="rowCountLabel">Showing 46 of 46 students</span>
+      <span>Tip: Click any column header to sort</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="studentsTable">
+        <thead>
+          <tr>
+            <th onclick="sortTable(0)">S.No. &#8597;</th><th onclick="sortTable(1)">Class &#8597;</th><th onclick="sortTable(2)">Section &#8597;</th><th onclick="sortTable(3)">Name &#8597;</th><th onclick="sortTable(4)">Gender &#8597;</th><th onclick="sortTable(5)">Initialised at SDMS &#8597;</th><th onclick="sortTable(6)">Student PEN &#8597;</th><th onclick="sortTable(7)">Student State Code &#8597;</th><th onclick="sortTable(8)">Father Name &#8597;</th><th onclick="sortTable(9)">Mother Name &#8597;</th><th onclick="sortTable(10)">Social Category &#8597;</th><th onclick="sortTable(11)">Minority Group &#8597;</th><th onclick="sortTable(12)">BPL beneficiary &#8597;</th><th onclick="sortTable(13)">CWSN &#8597;</th><th onclick="sortTable(14)">Type of Impairments &#8597;</th><th onclick="sortTable(15)">Is Repeater &#8597;</th><th onclick="sortTable(16)">Suspected Duplicate &#8597;</th><th onclick="sortTable(17)">Entry Status &#8597;</th><th onclick="sortTable(18)">AADHAAR No. &#8597;</th><th onclick="sortTable(19)">Name As per AADHAAR &#8597;</th><th onclick="sortTable(20)">AADHAAR Validation Status &#8597;</th><th onclick="sortTable(21)">MBU Status &#8597;</th><th onclick="sortTable(22)">APAAR ID &#8597;</th><th onclick="sortTable(23)">APAAR Status &#8597;</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const columns = ["S.No.", "Class", "Section", "Name", "Gender", "Initialised at SDMS", "Student PEN", "Student State Code", "Father Name", "Mother Name", "Social Category", "Minority Group", "BPL beneficiary", "CWSN", "Type of Impairments", "Is Repeater", "Suspected Duplicate", "Entry Status", "AADHAAR No.", "Name As per AADHAAR", "AADHAAR Validation Status", "MBU Status", "APAAR ID", "APAAR Status"];
+    const studentsData = [{"Class": "UKG/KG2/PP1", "Section": "A", "Name": "ANKITA ROY", "Gender": "Female", "Initialised at SDMS": "2026-27", "Student PEN": "23502971451", "Student State Code": "NA", "Father Name": "TAPAS ROY", "Mother Name": "SANGITA ROY", "Social Category": "NA", "Minority Group": "NA", "BPL beneficiary": "NA", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********7170", "Name As per AADHAAR": "ANKITA ROY", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 1}, {"Class": "UKG/KG2/PP1", "Section": "A", "Name": "ANKIT NEMO", "Gender": "Male", "Initialised at SDMS": "2026-27", "Student PEN": "23834015773", "Student State Code": "NA", "Father Name": "ABHIJIT NEMO", "Mother Name": "DOLAN NEMO", "Social Category": "NA", "Minority Group": "NA", "BPL beneficiary": "NA", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********5588", "Name As per AADHAAR": "ANKIT NEMO", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 2}, {"Class": "UKG/KG2/PP1", "Section": "A", "Name": "APURBA MEDDA", "Gender": "Male", "Initialised at SDMS": "2026-27", "Student PEN": "NA", "Student State Code": "NA", "Father Name": "AMARESH MEDDA", "Mother Name": "JHILIK MEDDA", "Social Category": "NA", "Minority Group": "NA", "BPL beneficiary": "NA", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********2757", "Name As per AADHAAR": "APURBA MEDDA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 3}, {"Class": "UKG/KG2/PP1", "Section": "A", "Name": "RAHUL GHORUI", "Gender": "Male", "Initialised at SDMS": "2026-27", "Student PEN": "23729824113", "Student State Code": "NA", "Father Name": "PRASANNA GHORUI", "Mother Name": "CHAINA GHORUI", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "In-Progress", "AADHAAR No.": "********5146", "Name As per AADHAAR": "RAHUL GHORUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 4}, {"Class": "UKG/KG2/PP1", "Section": "A", "Name": "RAJDEEP DOLUI", "Gender": "Male", "Initialised at SDMS": "2026-27", "Student PEN": "23617116744", "Student State Code": "NA", "Father Name": "TAPAS DOLUI", "Mother Name": "PAPIYA DOLUI", "Social Category": "NA", "Minority Group": "NA", "BPL beneficiary": "NA", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********5610", "Name As per AADHAAR": "RAJDEEP DOLUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 5}, {"Class": "UKG/KG2/PP1", "Section": "A", "Name": "RITAM DOLUI", "Gender": "Male", "Initialised at SDMS": "2026-27", "Student PEN": "23829153106", "Student State Code": "NA", "Father Name": "ABHIJIT DOLUI", "Mother Name": "BASANTI DOLUI", "Social Category": "NA", "Minority Group": "NA", "BPL beneficiary": "NA", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********9393", "Name As per AADHAAR": "RITAM DOLUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 6}, {"Class": "UKG/KG2/PP1", "Section": "A", "Name": "SANGITA GHORUI", "Gender": "Female", "Initialised at SDMS": "2026-27", "Student PEN": "23888584527", "Student State Code": "NA", "Father Name": "RAJESH GHORUI", "Mother Name": "SUMITRA GHORUI", "Social Category": "NA", "Minority Group": "NA", "BPL beneficiary": "NA", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********6742", "Name As per AADHAAR": "SANGITA GHORUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 7}, {"Class": "UKG/KG2/PP1", "Section": "A", "Name": "SANI ROY", "Gender": "Male", "Initialised at SDMS": "2026-27", "Student PEN": "23966748729", "Student State Code": "NA", "Father Name": "SANDIP ROY", "Mother Name": "PAYEL ROY", "Social Category": "NA", "Minority Group": "NA", "BPL beneficiary": "NA", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********8712", "Name As per AADHAAR": "SANI ROY", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 8}, {"Class": "I", "Section": "A", "Name": "ANUSHREE DOLUI", "Gender": "Female", "Initialised at SDMS": "2025-26", "Student PEN": "23476682909", "Student State Code": "08451125000001", "Father Name": "SANTOSH KUMAR DOLUI", "Mother Name": "SHRABANI DAS DOLUI", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********3771", "Name As per AADHAAR": "ANUSHREE DOLUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 9}, {"Class": "I", "Section": "A", "Name": "APURBA SANTRA", "Gender": "Male", "Initialised at SDMS": "2025-26", "Student PEN": "23239269786", "Student State Code": "08451125000007", "Father Name": "BISWAJIT SANTRA", "Mother Name": "ANNAPURNA SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********6084", "Name As per AADHAAR": "APURBA SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 10}, {"Class": "I", "Section": "A", "Name": "ARIT SANTRA", "Gender": "Male", "Initialised at SDMS": "2025-26", "Student PEN": "23267617238", "Student State Code": "08451125000008", "Father Name": "TARUN SANTRA", "Mother Name": "PUTUL SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "In-Progress", "AADHAAR No.": "********0941", "Name As per AADHAAR": "ARIT SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 11}, {"Class": "I", "Section": "A", "Name": "ISHAN ROY", "Gender": "Male", "Initialised at SDMS": "2025-26", "Student PEN": "23454771428", "Student State Code": "08451125000009", "Father Name": "ASIM ROY", "Mother Name": "TAPASI ROY", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********6994", "Name As per AADHAAR": "ISHAN ROY", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 12}, {"Class": "I", "Section": "A", "Name": "MONISHA SANTRA", "Gender": "Female", "Initialised at SDMS": "2025-26", "Student PEN": "23457650388", "Student State Code": "08451125000002", "Father Name": "JANMENJOY SANTRA", "Mother Name": "ANJALI SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********9560", "Name As per AADHAAR": "MONISHA SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 13}, {"Class": "I", "Section": "A", "Name": "PAPIYA POREL", "Gender": "Female", "Initialised at SDMS": "2025-26", "Student PEN": "23447848513", "Student State Code": "08451125000003", "Father Name": "MADHU POREL", "Mother Name": "MANASA POREL", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********3496", "Name As per AADHAAR": "PAPIYA POREL", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 14}, {"Class": "I", "Section": "A", "Name": "ROHIT GHORUI", "Gender": "Male", "Initialised at SDMS": "2025-26", "Student PEN": "23179062072", "Student State Code": "08451125000006", "Father Name": "HEMANTA GHORUI", "Mother Name": "GANGA GHORUI", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********1720", "Name As per AADHAAR": "ROHIT GHORUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 15}, {"Class": "I", "Section": "A", "Name": "SAMRIDDHI DHARA", "Gender": "Female", "Initialised at SDMS": "2026-27", "Student PEN": "23690964113", "Student State Code": "NA", "Father Name": "SHUBHASISH DHARA", "Mother Name": "RIMPA DHARA", "Social Category": "NA", "Minority Group": "NA", "BPL beneficiary": "NA", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********5480", "Name As per AADHAAR": "SAMRIDDHI DHARA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 16}, {"Class": "I", "Section": "A", "Name": "SAYAN SANTRA", "Gender": "Male", "Initialised at SDMS": "2025-26", "Student PEN": "23454270102", "Student State Code": "08451125000005", "Father Name": "SOUMEN SANTRA", "Mother Name": "CHAINA SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********2188", "Name As per AADHAAR": "SAYAN SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 17}, {"Class": "I", "Section": "A", "Name": "SHRABANTIKA MALIK", "Gender": "Female", "Initialised at SDMS": "2025-26", "Student PEN": "23276381157", "Student State Code": "08451125000004", "Father Name": "BIDYUT MALIK", "Mother Name": "PUJA MALIK", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "NOT AVAILABLE", "Name As per AADHAAR": "NOT AVAILABLE", "AADHAAR Validation Status": "AADHAAR not available", "MBU Status": "NOT APPLICABLE", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 18}, {"Class": "II", "Section": "A", "Name": "ARIYAN SANTRA", "Gender": "Male", "Initialised at SDMS": "2024-25", "Student PEN": "23354273127", "Student State Code": "08451124000014", "Father Name": "SANJAY SANTRA", "Mother Name": "DEBJANI SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********1574", "Name As per AADHAAR": "ARIYAN SANTRA", "AADHAAR Validation Status": "Validation failed", "MBU Status": "NOT APPLICABLE", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 19}, {"Class": "II", "Section": "A", "Name": "DISHA ROY", "Gender": "Female", "Initialised at SDMS": "2024-25", "Student PEN": "23221925127", "Student State Code": "08451124000004", "Father Name": "GANESH ROY", "Mother Name": "SUMITA ROY", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********6161", "Name As per AADHAAR": "DISHA ROY", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 20}, {"Class": "II", "Section": "A", "Name": "ESHIKA ROY", "Gender": "Female", "Initialised at SDMS": "2024-25", "Student PEN": "23064137457", "Student State Code": "08451124000002", "Father Name": "SUDIP ROY", "Mother Name": "MANASI SANTRA ROY", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********3028", "Name As per AADHAAR": "ESHIKA ROY", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 21}, {"Class": "II", "Section": "A", "Name": "NEEL ROY", "Gender": "Male", "Initialised at SDMS": "2024-25", "Student PEN": "23049333185", "Student State Code": "08451124000007", "Father Name": "MADHUSUDAN ROY", "Mother Name": "ANITA ROY", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********6230", "Name As per AADHAAR": "NEEL ROY", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 22}, {"Class": "II", "Section": "A", "Name": "PRITAM POREL", "Gender": "Male", "Initialised at SDMS": "2024-25", "Student PEN": "23499341365", "Student State Code": "08451124000006", "Father Name": "SRIMANTA POREL", "Mother Name": "SARMILA POREL", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********8444", "Name As per AADHAAR": "PRITAM POREL", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 23}, {"Class": "II", "Section": "A", "Name": "PUSHKAR SANTRA", "Gender": "Male", "Initialised at SDMS": "2024-25", "Student PEN": "23440517788", "Student State Code": "08451124000005", "Father Name": "PRATAP SANTRA", "Mother Name": "MITHU SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********5641", "Name As per AADHAAR": "PUSHKAR SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 24}, {"Class": "II", "Section": "A", "Name": "RIMA POREL", "Gender": "Female", "Initialised at SDMS": "2024-25", "Student PEN": "23227744024", "Student State Code": "08451124000012", "Father Name": "SHISHIR POREL", "Mother Name": "DIPA POREL", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********7135", "Name As per AADHAAR": "RIMA POREL", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 25}, {"Class": "II", "Section": "A", "Name": "ROHIT DOLUI", "Gender": "Male", "Initialised at SDMS": "2024-25", "Student PEN": "23108744850", "Student State Code": "08451124000003", "Father Name": "BALAI DOLUI", "Mother Name": "SUMITRA DOLUI", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********8773", "Name As per AADHAAR": "ROHIT DOLUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 26}, {"Class": "II", "Section": "A", "Name": "SAMRAT GHORUI", "Gender": "Male", "Initialised at SDMS": "2024-25", "Student PEN": "23346614693", "Student State Code": "08451124000013", "Father Name": "SAHEB GHORUI", "Mother Name": "ANJALI GHORUI", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "NOT AVAILABLE", "Name As per AADHAAR": "NOT AVAILABLE", "AADHAAR Validation Status": "AADHAAR not available", "MBU Status": "NOT APPLICABLE", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 27}, {"Class": "II", "Section": "A", "Name": "SANTANU MALIK", "Gender": "Male", "Initialised at SDMS": "2024-25", "Student PEN": "23443396692", "Student State Code": "08451124000001", "Father Name": "SISIR KUMAR MALIK", "Mother Name": "MADHUMITA MALIK", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********3266", "Name As per AADHAAR": "SANTANU MALIK", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 28}, {"Class": "II", "Section": "A", "Name": "SARTHAK SANTRA", "Gender": "Male", "Initialised at SDMS": "2024-25", "Student PEN": "23303774788", "Student State Code": "08451124000011", "Father Name": "SHYAMAL SANTRA", "Mother Name": "SOMASHRI SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********6524", "Name As per AADHAAR": "SARTHAK SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Pending (Age 5-15)", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 29}, {"Class": "II", "Section": "A", "Name": "SOUMEN SANTRA", "Gender": "Male", "Initialised at SDMS": "2025-26", "Student PEN": "23464203833", "Student State Code": "08451124000016", "Father Name": "KARTICK SANTRA", "Mother Name": "MONI MALA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "NOT AVAILABLE", "Name As per AADHAAR": "NOT AVAILABLE", "AADHAAR Validation Status": "AADHAAR not available", "MBU Status": "NOT APPLICABLE", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 30}, {"Class": "II", "Section": "A", "Name": "SOUMI SANTRA", "Gender": "Female", "Initialised at SDMS": "2024-25", "Student PEN": "23022513198", "Student State Code": "08451124000015", "Father Name": "ARUN SANTRA", "Mother Name": "SOMA SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********8795", "Name As per AADHAAR": "SOUMI SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 31}, {"Class": "II", "Section": "A", "Name": "TANUSHRI SANTRA", "Gender": "Female", "Initialised at SDMS": "2024-25", "Student PEN": "23145601580", "Student State Code": "08451124000008", "Father Name": "MRITYUNJOY SANTRA", "Mother Name": "PUJA SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "NOT AVAILABLE", "Name As per AADHAAR": "NOT AVAILABLE", "AADHAAR Validation Status": "AADHAAR not available", "MBU Status": "NOT APPLICABLE", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 32}, {"Class": "III", "Section": "A", "Name": "ANKUSH MALIK", "Gender": "Male", "Initialised at SDMS": "2022-23", "Student PEN": "20878966763", "Student State Code": "08451123000003", "Father Name": "SANJOY KUMAR MALIK", "Mother Name": "RASMANI MALIK", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********5174", "Name As per AADHAAR": "ANKUSH MALIK", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 33}, {"Class": "III", "Section": "A", "Name": "DEBAYAN GHOSH", "Gender": "Male", "Initialised at SDMS": "2022-23", "Student PEN": "20899386221", "Student State Code": "08451123000008", "Father Name": "JOYDEB GHOSH", "Mother Name": "AYANTIKA GHOSH", "Social Category": "1-GENERAL", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********9498", "Name As per AADHAAR": "DEBAYAN GHOSH", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "********5751", "APAAR Status": "Generated", "S.No.": 34}, {"Class": "III", "Section": "A", "Name": "RITTIK POREL", "Gender": "Male", "Initialised at SDMS": "2022-23", "Student PEN": "20790365548", "Student State Code": "08451123000004", "Father Name": "RAJ KUMAR POREL", "Mother Name": "PRIYANKA SINGH POREL", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "NOT AVAILABLE", "Name As per AADHAAR": "NOT AVAILABLE", "AADHAAR Validation Status": "AADHAAR not available", "MBU Status": "NOT APPLICABLE", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 35}, {"Class": "III", "Section": "A", "Name": "SAYAN POREL", "Gender": "Male", "Initialised at SDMS": "2022-23", "Student PEN": "20789875955", "Student State Code": "08451123000001", "Father Name": "MANSA POREL", "Mother Name": "MADHUMITA POREL", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********6784", "Name As per AADHAAR": "SAYAN POREL", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 36}, {"Class": "III", "Section": "A", "Name": "SAYANTIKA ROY", "Gender": "Female", "Initialised at SDMS": "2022-23", "Student PEN": "20787711413", "Student State Code": "08451123000002", "Father Name": "ASIM ROY", "Mother Name": "TAPASI ROY", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********4076", "Name As per AADHAAR": "SAYANTIKA ROY", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 37}, {"Class": "III", "Section": "A", "Name": "SHREYA ROY", "Gender": "Female", "Initialised at SDMS": "2022-23", "Student PEN": "20917101694", "Student State Code": "08451123000006", "Father Name": "CHANDI CHARAN ROY", "Mother Name": "PUJA ROY", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "NOT AVAILABLE", "Name As per AADHAAR": "SHREYA ROY", "AADHAAR Validation Status": "AADHAAR not available", "MBU Status": "NOT APPLICABLE", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 38}, {"Class": "III", "Section": "A", "Name": "SOUMIK SANTRA", "Gender": "Male", "Initialised at SDMS": "2022-23", "Student PEN": "20768466982", "Student State Code": "08451123000005", "Father Name": "SHYAM SUNDAR SANTRA", "Mother Name": "TUTUN SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********8484", "Name As per AADHAAR": "SOUMIK SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 39}, {"Class": "III", "Section": "A", "Name": "SUVOJIT MANDAL", "Gender": "Male", "Initialised at SDMS": "2022-23", "Student PEN": "20662580443", "Student State Code": "08451123000007", "Father Name": "SUJIT MANDAL", "Mother Name": "BULTI MANDAL", "Social Category": "1-GENERAL", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "NOT AVAILABLE", "Name As per AADHAAR": "NOT AVAILABLE", "AADHAAR Validation Status": "AADHAAR not available", "MBU Status": "NOT APPLICABLE", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 40}, {"Class": "IV", "Section": "A", "Name": "ARIJIT SANTRA", "Gender": "Male", "Initialised at SDMS": "2022-23", "Student PEN": "20993149899", "Student State Code": "08451122000020", "Father Name": "JANMENJOY SANTRA", "Mother Name": "ANJALI SANTRA", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********0697", "Name As per AADHAAR": "ARIJIT SANTRA", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 41}, {"Class": "IV", "Section": "A", "Name": "ARPAN DOLUI", "Gender": "Male", "Initialised at SDMS": "2022-23", "Student PEN": "20867475092", "Student State Code": "08451122000017", "Father Name": "LALTU DOLUI", "Mother Name": "NAMITA DOLUI", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********2643", "Name As per AADHAAR": "ARPAN DOLUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 42}, {"Class": "IV", "Section": "A", "Name": "ATRI ROY", "Gender": "Female", "Initialised at SDMS": "2022-23", "Student PEN": "20693735688", "Student State Code": "05230822000074", "Father Name": "SRIMANTA ROY", "Mother Name": "CHANDANA ROY", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********8844", "Name As per AADHAAR": "ATRI ROY", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "Requested", "S.No.": 43}, {"Class": "IV", "Section": "A", "Name": "MOUMITA GHORUI", "Gender": "Female", "Initialised at SDMS": "2022-23", "Student PEN": "20837520980", "Student State Code": "08451122000019", "Father Name": "RAJESH GHORUI", "Mother Name": "SUMITRA GHORUI", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********0196", "Name As per AADHAAR": "MOUMITA GHORUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 44}, {"Class": "IV", "Section": "A", "Name": "RIJA GHORUI", "Gender": "Female", "Initialised at SDMS": "2022-23", "Student PEN": "20567870461", "Student State Code": "08451122000018", "Father Name": "JOYANTA GHORUI", "Mother Name": "RASMANI GHORUI", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********8397", "Name As per AADHAAR": "RIJA GHORUI", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 45}, {"Class": "IV", "Section": "A", "Name": "SOMA POREL", "Gender": "Female", "Initialised at SDMS": "2022-23", "Student PEN": "20741045952", "Student State Code": "08451122000016", "Father Name": "RAKESH POREL", "Mother Name": "TIYA POREL", "Social Category": "2-SC", "Minority Group": "NA", "BPL beneficiary": "No", "CWSN": "No", "Type of Impairments": "NA", "Is Repeater": "No", "Suspected Duplicate": "No", "Entry Status": "Not Started", "AADHAAR No.": "********0365", "Name As per AADHAAR": "SOMA POREL", "AADHAAR Validation Status": "Verified", "MBU Status": "MBU Not Required", "APAAR ID": "NA", "APAAR Status": "NA", "S.No.": 46}];
+    let filteredData = [...studentsData];
+    let sortColIndex = -1;
+    let sortAsc = true;
+
+    function formatCell(col, val) {
+      if (val === null || val === undefined || val === "") return "";
+      const escaped = String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      if (col === "AADHAAR Validation Status") {
+        if (val === "Verified") return `<span class="badge badge-success">${escaped}</span>`;
+        if (val === "Validation failed") return `<span class="badge badge-danger">${escaped}</span>`;
+        return `<span class="badge badge-warn">${escaped}</span>`;
+      }
+      if (col === "Entry Status") {
+        if (val === "Completed") return `<span class="badge badge-success">${escaped}</span>`;
+        if (val === "In-Progress") return `<span class="badge badge-warn">${escaped}</span>`;
+        return `<span class="badge badge-neutral">${escaped}</span>`;
+      }
+      if (col === "Gender") {
+        return `<span class="badge badge-neutral">${escaped}</span>`;
+      }
+      return escaped;
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById("tableBody");
+      const rowCountLabel = document.getElementById("rowCountLabel");
+
+      rowCountLabel.textContent = `Showing ${data.length} of ${studentsData.length} students`;
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${columns.length}" class="empty-state">No matching student records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = data.map(row => {
+        const cells = columns.map(col => `<td>${formatCell(col, row[col])}</td>`).join("");
+        return `<tr>${cells}</tr>`;
+      }).join("");
+    }
+
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cls = document.getElementById("classFilter").value;
+      const gender = document.getElementById("genderFilter").value;
+      const aadhaar = document.getElementById("aadhaarFilter").value;
+      const entry = document.getElementById("entryFilter").value;
+
+      filteredData = studentsData.filter(row => {
+        if (cls && row["Class"] !== cls) return false;
+        if (gender && row["Gender"] !== gender) return false;
+        if (aadhaar && row["AADHAAR Validation Status"] !== aadhaar) return false;
+        if (entry && row["Entry Status"] !== entry) return false;
+        if (query) {
+          const match = columns.some(col => String(row[col] || "").toLowerCase().includes(query));
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      renderTable(filteredData);
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("classFilter").value = "";
+      document.getElementById("genderFilter").value = "";
+      document.getElementById("aadhaarFilter").value = "";
+      document.getElementById("entryFilter").value = "";
+      filteredData = [...studentsData];
+      renderTable(filteredData);
+    }
+
+    function sortTable(colIdx) {
+      const colName = columns[colIdx];
+      if (sortColIndex === colIdx) {
+        sortAsc = !sortAsc;
+      } else {
+        sortColIndex = colIdx;
+        sortAsc = true;
+      }
+
+      filteredData.sort((a, b) => {
+        const valA = a[colName] ?? "";
+        const valB = b[colName] ?? "";
+        if (typeof valA === "number" && typeof valB === "number") {
+          return sortAsc ? valA - valB : valB - valA;
+        }
+        return sortAsc
+          ? String(valA).localeCompare(String(valB), undefined, { numeric: true })
+          : String(valB).localeCompare(String(valA), undefined, { numeric: true });
+      });
+
+      renderTable(filteredData);
+    }
+
+    function exportVisibleCSV() {
+      const csvRows = [columns.join(",")];
+      filteredData.forEach(row => {
+        const line = columns.map(col => `"${String(row[col] ?? "").replace(/"/g, '""')}"`).join(",");
+        csvRows.push(line);
+      });
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "19121105005_Students_Details_2026-27_filtered.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderTable(filteredData);
+  </script>
+</body>
+</html>
